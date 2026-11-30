@@ -5,8 +5,83 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Proyecto_Camping_IPO"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
+        Title="Gestión del camping" Height="650" Width="1100">
     <Grid>
-        
+        <Grid.RowDefinitions>
+            <RowDefinition Height="64"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0" Background="#85b857" Padding="10,0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Button Grid.Column="0" Width="48" Height="44"
+                VerticalAlignment="Center"
+                ToolTip="Menú" AutomationProperties.Name="Menú">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="Transparent">
+                                <ContentPresenter HorizontalAlignment="Center"
+                                          VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+
+                    <Rectangle Width="35" Height="27" Fill="White">
+                        <Rectangle.OpacityMask>
+                            <ImageBrush ImageSource="Imagenes/menu.png" Stretch="Uniform"/>
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </Button>
+
+                <Label Grid.Column="1" x:Name="lblnombrecamping"
+               Content="Gestión Camping" Foreground="White"
+               Margin="12,0,0,0" VerticalAlignment="Center"
+               FontSize="18" FontWeight="Bold" FontFamily="Arial"/>
+
+                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0">
+                    <TextBlock Text="👤" FontSize="18" Foreground="White"
+                       VerticalAlignment="Center" Width="30"/>
+                    <Label x:Name="EtiquetaUsuario" Content="Admin" Foreground="White" VerticalAlignment="Center" Width="50"/>
+
+                    <Button Height="34" Margin="12,0,0,0" Padding="12,0" VerticalAlignment="Center" Background="#31552C" Foreground="White" FontFamily="Arial" FontSize="13" FontWeight="Bold" ToolTip="Cerrar la aplicación" AutomationProperties.Name="Salir">
+
+                        <Button.Template>
+                            <ControlTemplate TargetType="Button">
+                                <Border x:Name="FondoSalir"
+                    Background="{TemplateBinding Background}"
+                    Padding="{TemplateBinding Padding}"
+                    CornerRadius="6">
+                                    <ContentPresenter HorizontalAlignment="Center"
+                                  VerticalAlignment="Center"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsMouseOver" Value="True">
+                                        <Setter TargetName="FondoSalir" Property="Background"
+                            Value="#254322"/>
+                                    </Trigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Button.Template>
+
+                        <StackPanel Orientation="Horizontal">
+                            <Rectangle Width="16" Height="16" Fill="White"
+                   Margin="0,0,7,0" VerticalAlignment="Center">
+                                <Rectangle.OpacityMask>
+                                    <ImageBrush ImageSource="/imagenes/salir boton.png" Stretch="Uniform"/>
+                                </Rectangle.OpacityMask>
+                            </Rectangle>
+
+                            <TextBlock Text="Salir" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+        </Border>
     </Grid>
 </Window>
