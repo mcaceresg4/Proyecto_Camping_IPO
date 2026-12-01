@@ -95,66 +95,86 @@
         </Border>
 
         <DockPanel Grid.Row="1">
-            <ListBox x:Name="MenuLateral" DockPanel.Dock="Left"
-         Width="60" SelectedIndex="0"
-         Background="#EAF1E5" BorderThickness="0"
-         ScrollViewer.HorizontalScrollBarVisibility="Disabled">
 
-                <ListBox.Resources>
-                    <DataTemplate x:Key="PlantillaOpcionMenu">
-                        <StackPanel Orientation="Horizontal">
-
-                            <!-- Icono: la imagen se usa como máscara y se pinta del color deseado -->
-                            <Rectangle Width="24" Height="24" Margin="12,0,12,0"
+            <!-- Recursos compartidos por los dos bloques del menú -->
+            <DockPanel.Resources>
+                <DataTemplate x:Key="PlantillaOpcionMenu">
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="24" Height="24" Margin="12,0,12,0"
                            VerticalAlignment="Center"
                            Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
-                                <Rectangle.OpacityMask>
-                                    <ImageBrush Stretch="Uniform"
+                            <Rectangle.OpacityMask>
+                                <ImageBrush Stretch="Uniform"
                                     ImageSource="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
-                                </Rectangle.OpacityMask>
-                            </Rectangle>
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
 
-                            <TextBlock Text="{Binding}" VerticalAlignment="Center">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding Width, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                        <TextBlock Text="{Binding}" VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Width, RelativeSource={RelativeSource AncestorType=ListBox}}"
                                              Value="60">
-                                                <Setter Property="Visibility" Value="Collapsed"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
-                        </StackPanel>
-                    </DataTemplate>
-                </ListBox.Resources>
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </StackPanel>
+                </DataTemplate>
 
-                <ListBox.ItemContainerStyle>
-                    <Style TargetType="ListBoxItem">
-                        <Setter Property="Height" Value="44"/>
-                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
-                        <Setter Property="Foreground" Value="#31552C"/>
-                        <Setter Property="ContentTemplate" Value="{StaticResource PlantillaOpcionMenu}"/>
-                        <Style.Triggers>
-                            <Trigger Property="IsSelected" Value="True">
-                                <Setter Property="Foreground" Value="#31552C"/>
-                                <Setter Property="Background" Value="#D0D0D0"/>
-                            </Trigger>
-                        </Style.Triggers>
-                    </Style>
-                </ListBox.ItemContainerStyle>
+                <Style x:Key="EstiloOpcionMenu" TargetType="ListBoxItem">
+                    <Setter Property="Height" Value="44"/>
+                    <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    <Setter Property="Foreground" Value="#31552C"/>
+                    <Setter Property="ContentTemplate" Value="{StaticResource PlantillaOpcionMenu}"/>
+                    <Style.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter Property="Foreground" Value="#31552C"/>
+                            <Setter Property="Background" Value="#D0D0D0"/>
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </DockPanel.Resources>
 
-                <ListBoxItem Content="Inicio"      Tag="/Imagenes/inicio icon.png"      ToolTip="Inicio"/>
-                <ListBoxItem Content="Reservas"    Tag="/Imagenes/reservas icon.png"    ToolTip="Reservas"/>
-                <ListBoxItem Content="Bungalows"   Tag="/Imagenes/bungalows icon.png"   ToolTip="Bungalows"/>
-                <ListBoxItem Content="Parcelas"    Tag="/Imagenes/parcelas icon.png"    ToolTip="Parcelas"/>
-                <ListBoxItem Content="Monitores"   Tag="/Imagenes/monitores icon.png"   ToolTip="Monitores"/>
-                <ListBoxItem Content="Actividades" Tag="/Imagenes/actividades icon.png" ToolTip="Actividades"/>
-            </ListBox>
+            <!-- Menú lateral: secciones arriba, utilidades abajo -->
+            <Grid DockPanel.Dock="Left" Background="#EAF1E5">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Secciones principales -->
+                <ListBox Grid.Row="0" x:Name="MenuLateral"
+                 Width="60" SelectedIndex="0"
+                 Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ItemContainerStyle="{StaticResource EstiloOpcionMenu}">
+                    <ListBoxItem Content="Inicio"      Tag="/Imagenes/inicio icon.png"      ToolTip="Inicio"/>
+                    <ListBoxItem Content="Reservas"    Tag="/Imagenes/reservas icon.png"    ToolTip="Reservas"/>
+                    <ListBoxItem Content="Bungalows"   Tag="/Imagenes/bungalows icon.png"   ToolTip="Bungalows"/>
+                    <ListBoxItem Content="Parcelas"    Tag="/Imagenes/parcelas icon.png"    ToolTip="Parcelas"/>
+                    <ListBoxItem Content="Monitores"   Tag="/Imagenes/monitores icon.png"   ToolTip="Monitores"/>
+                    <ListBoxItem Content="Actividades" Tag="/Imagenes/actividades icon.png" ToolTip="Actividades"/>
+                </ListBox>
+
+                <!-- Utilidades: Ajustes, Ayuda, Acerca de -->
+                <ListBox Grid.Row="1" x:Name="MenuInferior"
+                 Width="{Binding Width, ElementName=MenuLateral}"
+                 SelectedIndex="-1"
+                 Background="Transparent" BorderThickness="0"
+                 ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                 ItemContainerStyle="{StaticResource EstiloOpcionMenu}"
+                 PreviewMouseLeftButtonUp="MenuInferior_Click">
+                    <ListBoxItem Content="Ajustes"   Tag="/imagenes/ajustes.png"  ToolTip="Ajustes"/>
+                    <ListBoxItem Content="Ayuda"     Tag="/imagenes/ayuda.png"    ToolTip="Ayuda"/>
+                    <ListBoxItem Content="Acerca de" Tag="/imagenes/info.png" ToolTip="Acerca de"/>
+                </ListBox>
+            </Grid>
 
             <TextBlock Margin="24" FontSize="24" FontWeight="SemiBold"
-                       Text="{Binding SelectedItem.Content, ElementName=MenuLateral}"/>
+               Text="{Binding SelectedItem.Content, ElementName=MenuLateral}"/>
         </DockPanel>
     </Grid>
 </Window>

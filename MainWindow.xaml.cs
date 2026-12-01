@@ -33,5 +33,29 @@ namespace Proyecto_Camping_IPO
             MenuLateral.Width = MenuLateral.Width == 60 ? 180 : 60;
         }
 
+        private void MenuInferior_Click(object sender, MouseButtonEventArgs e)
+        {
+            var item = ItemsControl.ContainerFromElement(MenuInferior, e.OriginalSource as DependencyObject) as ListBoxItem;
+            if (item == null) return;
+
+            switch (item.Content.ToString())
+            {
+                case "Ajustes":
+                    // new VentanaAjustes().ShowDialog();
+                    MessageBox.Show("Ventana de ajustes (pendiente)", "Ajustes");
+                    break;
+                case "Ayuda":
+                    // new VentanaAyuda().ShowDialog();
+                    MessageBox.Show("Ventana de ayuda (pendiente)", "Ayuda");
+                    break;
+                case "Acerca de":
+                    // new VentanaAcercaDe().ShowDialog();
+                    MessageBox.Show("Prototipo Camping v1.0", "Acerca de");
+                    break;
+            }
+
+            MenuInferior.SelectedIndex = -1;   // no se queda marcado
+        }
+
     }
 }
