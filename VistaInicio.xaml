@@ -1,0 +1,211 @@
+﻿<UserControl x:Class="Proyecto_Camping_IPO.VistaInicio"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignWidth="900" d:DesignHeight="560"
+             Background="White">
+    
+    <UserControl.Resources>
+        <!-- Colores semánticos del Hito 1 -->
+        <SolidColorBrush x:Key="FondoLibre" Color="#C8E6C9"/>
+        <SolidColorBrush x:Key="BordeLibre" Color="#2E7D32"/>
+        <SolidColorBrush x:Key="FondoOcupado" Color="#FFCDD2"/>
+        <SolidColorBrush x:Key="BordeOcupado" Color="#C62828"/>
+        <SolidColorBrush x:Key="FondoLimpieza" Color="#FFF59D"/>
+        <SolidColorBrush x:Key="BordeLimpieza" Color="#F9A825"/>
+        <SolidColorBrush x:Key="FondoReparacion" Color="#FFCC80"/>
+        <SolidColorBrush x:Key="BordeReparacion" Color="#EF6C00"/>
+
+        <!-- Tarjeta de contador -->
+        <Style x:Key="TarjetaContador" TargetType="Border">
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Padding" Value="12,8"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+        </Style>
+
+        <!-- Celda de alojamiento en el plano: el color depende del estado -->
+        <Style x:Key="CeldaAlojamiento" TargetType="Border">
+            <Setter Property="Width" Value="68"/>
+            <Setter Property="Height" Value="52"/>
+            <Setter Property="Margin" Value="5"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="Background" Value="{StaticResource FondoLibre}"/>
+            <Setter Property="BorderBrush" Value="{StaticResource BordeLibre}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Estado}" Value="Ocupado">
+                    <Setter Property="Background" Value="{StaticResource FondoOcupado}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource BordeOcupado}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="En limpieza">
+                    <Setter Property="Background" Value="{StaticResource FondoLimpieza}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource BordeLimpieza}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="En reparación">
+                    <Setter Property="Background" Value="{StaticResource FondoReparacion}"/>
+                    <Setter Property="BorderBrush" Value="{StaticResource BordeReparacion}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <!-- Zonas fijas del camping (bar, aseos...) -->
+        <Style x:Key="ZonaCamping" TargetType="Border">
+            <Setter Property="Background" Value="#BDBDBD"/>
+            <Setter Property="BorderBrush" Value="#616161"/>
+            <Setter Property="BorderThickness" Value="2"/>
+            <Setter Property="CornerRadius" Value="6"/>
+            <Setter Property="Margin" Value="5"/>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="INICIO" FontSize="24" FontWeight="Bold"
+                   Foreground="#31552C" Margin="0,0,0,12"/>
+
+        <!-- Contadores (sirven también de leyenda del plano) -->
+        <UniformGrid Grid.Row="1" Rows="1" Margin="0,0,0,16">
+            <Border Style="{StaticResource TarjetaContador}"
+                    Background="{StaticResource FondoLibre}" BorderBrush="{StaticResource BordeLibre}"
+                    ToolTip="Alojamientos disponibles para reservar">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock x:Name="NumLibres" Text="0" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Libres" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TarjetaContador}"
+                    Background="{StaticResource FondoOcupado}" BorderBrush="{StaticResource BordeOcupado}"
+                    ToolTip="Alojamientos con una estancia en curso">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock x:Name="NumOcupados" Text="0" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="Ocupados" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TarjetaContador}"
+                    Background="{StaticResource FondoReparacion}" BorderBrush="{StaticResource BordeReparacion}"
+                    ToolTip="Alojamientos no disponibles por reparación">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock x:Name="NumReparacion" Text="0" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="En reparación" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource TarjetaContador}" Margin="0"
+                    Background="{StaticResource FondoLimpieza}" BorderBrush="{StaticResource BordeLimpieza}"
+                    ToolTip="Alojamientos a la espera de limpieza">
+                <StackPanel HorizontalAlignment="Center">
+                    <TextBlock x:Name="NumLimpieza" Text="0" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center"/>
+                    <TextBlock Text="En limpieza" HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <Grid Grid.Row="2">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="16"/>
+                <ColumnDefinition Width="*" MinWidth="280"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Plano del camping -->
+            <Border Grid.Column="0" BorderBrush="#31552C" BorderThickness="2"
+                    CornerRadius="6" Background="White" Padding="8">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <ItemsControl x:Name="PlanoAlojamientos">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel/>
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Style="{StaticResource CeldaAlojamiento}">
+                                        <Border.ToolTip>
+                                            <TextBlock>
+                                                <Run Text="{Binding Codigo, Mode=OneWay}" FontWeight="Bold"/>
+                                                <Run Text=" · "/>
+                                                <Run Text="{Binding Estado, Mode=OneWay}"/>
+                                            </TextBlock>
+                                        </Border.ToolTip>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Codigo}" FontWeight="Bold"
+                                                       HorizontalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Estado}" FontSize="10"
+                                                       HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </ScrollViewer>
+
+                    <!-- Zonas comunes -->
+                    <StackPanel Grid.Column="1" Width="100" VerticalAlignment="Stretch">
+                        <Border Style="{StaticResource ZonaCamping}" Height="60">
+                            <TextBlock Text="Bar" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border Style="{StaticResource ZonaCamping}" Height="45">
+                            <TextBlock Text="Aseos" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border Style="{StaticResource ZonaCamping}" Height="110">
+                            <TextBlock Text="Piscina" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <Border Style="{StaticResource ZonaCamping}" Height="50">
+                            <TextBlock Text="Embarcadero" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Llegadas y salidas de hoy -->
+            <Grid Grid.Column="2">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0" Text="Llegadas hoy" FontSize="16" FontWeight="Bold"
+                           Foreground="#31552C" Margin="0,0,0,6"/>
+                <DataGrid Grid.Row="1" x:Name="TablaLlegadas"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          CanUserAddRows="False" Margin="0,0,0,14">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Titular" Binding="{Binding Titular}" Width="*"/>
+                        <DataGridTextColumn Header="Alojamiento" Binding="{Binding Alojamiento}" Width="Auto"/>
+                        <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock Grid.Row="2" Text="Salidas hoy" FontSize="16" FontWeight="Bold"
+                           Foreground="#31552C" Margin="0,0,0,6"/>
+                <DataGrid Grid.Row="3" x:Name="TablaSalidas"
+                          AutoGenerateColumns="False" IsReadOnly="True"
+                          HeadersVisibility="Column" GridLinesVisibility="Horizontal"
+                          CanUserAddRows="False">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Titular" Binding="{Binding Titular}" Width="*"/>
+                        <DataGridTextColumn Header="Alojamiento" Binding="{Binding Alojamiento}" Width="Auto"/>
+                        <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="Auto"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

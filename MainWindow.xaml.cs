@@ -23,6 +23,7 @@ namespace Proyecto_Camping_IPO
         public MainWindow()
         {
             InitializeComponent();
+            ZonaContenido.Content = new VistaInicio();
 
 
 

@@ -173,8 +173,7 @@
                 </ListBox>
             </Grid>
 
-            <TextBlock Margin="24" FontSize="24" FontWeight="SemiBold"
-               Text="{Binding SelectedItem.Content, ElementName=MenuLateral}"/>
+            <ContentControl x:Name="ZonaContenido"/>
         </DockPanel>
     </Grid>
 </Window>
