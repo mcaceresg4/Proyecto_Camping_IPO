@@ -23,6 +23,15 @@ namespace Proyecto_Camping_IPO
         public MainWindow()
         {
             InitializeComponent();
+
+
+
         }
+
+        private void BotonMenu_Click(object sender, RoutedEventArgs e)
+        {
+            MenuLateral.Width = MenuLateral.Width == 60 ? 180 : 60;
+        }
+
     }
 }

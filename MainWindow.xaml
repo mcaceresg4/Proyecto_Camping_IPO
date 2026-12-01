@@ -1,69 +1,79 @@
 ﻿<Window x:Class="Proyecto_Camping_IPO.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:Proyecto_Camping_IPO"
-        mc:Ignorable="d"
         Title="Gestión del camping" Height="650" Width="1100">
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="64"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
-        <Border Grid.Row="0" Background="#85b857" Padding="10,0">
+
+        <Border Grid.Row="0" Background="#85B857" Padding="16,0">
             <Grid>
                 <Grid.ColumnDefinitions>
-                    <ColumnDefinition Width="Auto"/>
-                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
                     <ColumnDefinition Width="Auto"/>
                     <ColumnDefinition Width="*"/>
                 </Grid.ColumnDefinitions>
 
-                <Button Grid.Column="0" Width="48" Height="44"
-                VerticalAlignment="Center"
-                ToolTip="Menú" AutomationProperties.Name="Menú">
+                <Button Grid.Column="0" Height="44"
+                        HorizontalAlignment="Left" VerticalAlignment="Center"
+                        Background="Transparent" Foreground="White"
+                        FontFamily="Arial" FontSize="16"
+                        ToolTip="Plegar o desplegar el menú"
+                        AutomationProperties.Name="Menú"
+                        Click="BotonMenu_Click">
                     <Button.Template>
                         <ControlTemplate TargetType="Button">
-                            <Border Background="Transparent">
-                                <ContentPresenter HorizontalAlignment="Center"
-                                          VerticalAlignment="Center"/>
+                            <Border Background="{TemplateBinding Background}" Padding="4,0">
+                                <ContentPresenter VerticalAlignment="Center"/>
                             </Border>
                         </ControlTemplate>
                     </Button.Template>
 
-                    <Rectangle Width="35" Height="27" Fill="White">
-                        <Rectangle.OpacityMask>
-                            <ImageBrush ImageSource="Imagenes/menu.png" Stretch="Uniform"/>
-                        </Rectangle.OpacityMask>
-                    </Rectangle>
+                    <StackPanel Orientation="Horizontal">
+                        <Rectangle Width="35" Height="27" Fill="White"
+                                   VerticalAlignment="Center" Margin="-6,0,0,0">
+                            <Rectangle.OpacityMask>
+                                <ImageBrush ImageSource="Imagenes/menu.png" Stretch="Uniform"/>
+                            </Rectangle.OpacityMask>
+                        </Rectangle>
+                        <TextBlock Text="Menú" Margin="8,0,0,0"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
                 </Button>
 
                 <Label Grid.Column="1" x:Name="lblnombrecamping"
-               Content="Gestión Camping" Foreground="White"
-               Margin="12,0,0,0" VerticalAlignment="Center"
-               FontSize="18" FontWeight="Bold" FontFamily="Arial"/>
+                       Content="Gestión Camping" Foreground="White"
+                       FontFamily="Arial" FontSize="18" FontWeight="Bold"
+                       Padding="16,0" VerticalAlignment="Center"/>
 
-                <StackPanel Grid.Column="3" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,30,0">
+                <StackPanel Grid.Column="2" Orientation="Horizontal"
+                            HorizontalAlignment="Right" VerticalAlignment="Center">
                     <TextBlock Text="👤" FontSize="18" Foreground="White"
-                       VerticalAlignment="Center" Width="30"/>
-                    <Label x:Name="EtiquetaUsuario" Content="Admin" Foreground="White" VerticalAlignment="Center" Width="50"/>
+                               VerticalAlignment="Center"/>
+                    <Label x:Name="EtiquetaUsuario" Content="Admin"
+                           Foreground="White" VerticalAlignment="Center"
+                           Margin="6,0,0,0"/>
 
-                    <Button Height="34" Margin="12,0,0,0" Padding="12,0" VerticalAlignment="Center" Background="#31552C" Foreground="White" FontFamily="Arial" FontSize="13" FontWeight="Bold" ToolTip="Cerrar la aplicación" AutomationProperties.Name="Salir">
-
+                    <Button Height="34" Margin="12,0,0,0" Padding="12,0"
+                            Background="#31552C" Foreground="White"
+                            FontFamily="Arial" FontSize="13" FontWeight="Bold"
+                            ToolTip="Cerrar la aplicación"
+                            AutomationProperties.Name="Salir">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border x:Name="FondoSalir"
-                    Background="{TemplateBinding Background}"
-                    Padding="{TemplateBinding Padding}"
-                    CornerRadius="6">
+                                        Background="{TemplateBinding Background}"
+                                        Padding="{TemplateBinding Padding}"
+                                        CornerRadius="6">
                                     <ContentPresenter HorizontalAlignment="Center"
-                                  VerticalAlignment="Center"/>
+                                                      VerticalAlignment="Center"/>
                                 </Border>
                                 <ControlTemplate.Triggers>
                                     <Trigger Property="IsMouseOver" Value="True">
-                                        <Setter TargetName="FondoSalir" Property="Background"
-                            Value="#254322"/>
+                                        <Setter TargetName="FondoSalir"
+                                                Property="Background" Value="#254322"/>
                                     </Trigger>
                                 </ControlTemplate.Triggers>
                             </ControlTemplate>
@@ -71,17 +81,67 @@
 
                         <StackPanel Orientation="Horizontal">
                             <Rectangle Width="16" Height="16" Fill="White"
-                   Margin="0,0,7,0" VerticalAlignment="Center">
+                                       Margin="0,0,7,0" VerticalAlignment="Center">
                                 <Rectangle.OpacityMask>
-                                    <ImageBrush ImageSource="/imagenes/salir boton.png" Stretch="Uniform"/>
+                                    <ImageBrush ImageSource="/imagenes/salir boton.png"
+                                                Stretch="Uniform"/>
                                 </Rectangle.OpacityMask>
                             </Rectangle>
-
                             <TextBlock Text="Salir" VerticalAlignment="Center"/>
                         </StackPanel>
                     </Button>
                 </StackPanel>
             </Grid>
         </Border>
+
+        <DockPanel Grid.Row="1">
+            <ListBox x:Name="MenuLateral" DockPanel.Dock="Left"
+                     Width="60" SelectedIndex="0"
+                     Background="#EAF1E5" BorderThickness="0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+
+                <ListBox.Resources>
+                    <DataTemplate x:Key="PlantillaOpcionMenu">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Width="48" FontSize="20"
+                                       TextAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       Text="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBoxItem}}"/>
+
+                            <TextBlock Text="{Binding}" VerticalAlignment="Center">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding Width, RelativeSource={RelativeSource AncestorType=ListBox}}"
+                                                         Value="60">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                        </StackPanel>
+                    </DataTemplate>
+                </ListBox.Resources>
+
+                <ListBox.ItemContainerStyle>
+                    <Style TargetType="ListBoxItem">
+                        <Setter Property="Height" Value="44"/>
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        <Setter Property="ContentTemplate" Value="{StaticResource PlantillaOpcionMenu}"/>
+                    </Style>
+                </ListBox.ItemContainerStyle>
+
+                <ListBoxItem Content="Inicio" Tag="⌂" ToolTip="Inicio"/>
+                <ListBoxItem Content="Reservas" Tag="▦" ToolTip="Reservas"/>
+                <ListBoxItem Content="Bungalows" Tag="🏠" ToolTip="Bungalows"/>
+                <ListBoxItem Content="Parcelas" Tag="▧" ToolTip="Parcelas"/>
+                <ListBoxItem Content="Monitores" Tag="👥" ToolTip="Monitores"/>
+                <ListBoxItem Content="Actividades" Tag="★" ToolTip="Actividades"/>
+            </ListBox>
+
+            <TextBlock Margin="24" FontSize="24" FontWeight="SemiBold"
+                       Text="{Binding SelectedItem.Content, ElementName=MenuLateral}"/>
+        </DockPanel>
     </Grid>
 </Window>

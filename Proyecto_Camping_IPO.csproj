@@ -100,5 +100,17 @@
   <ItemGroup>
     <Resource Include="imagenes\salir boton.png" />
   </ItemGroup>
+  <ItemGroup>
+    <Resource Include="imagenes\reservas icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="imagenes\actividades icon.png" />
+    <Resource Include="imagenes\bungalows icon.png" />
+    <Resource Include="imagenes\monitores icon.png" />
+    <Resource Include="imagenes\parcelas icon.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Resource Include="imagenes\inicio icon.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
