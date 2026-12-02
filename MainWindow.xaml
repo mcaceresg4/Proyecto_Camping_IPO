@@ -1,14 +1,14 @@
-﻿<Window x:Class="Proyecto_Camping_IPO.MainWindow"
+<Window x:Class="Proyecto_Camping_IPO.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Gestión del camping" Height="650" Width="1100">
-    <Grid>
+        Title="Gestión del camping" Height="650" Width="1100" MinWidth="720">
+    <Grid TextElement.FontFamily="Segoe UI" UseLayoutRounding="True">
         <Grid.RowDefinitions>
-            <RowDefinition Height="64"/>
+            <RowDefinition Height="56"/>
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
 
-        <Border Grid.Row="0" Background="#85B857" Padding="16,0">
+        <Border Grid.Row="0" Background="#3A593D" Padding="16,0">
             <Grid>
                 <Grid.ColumnDefinitions>
                     <ColumnDefinition Width="*"/>
@@ -19,7 +19,7 @@
                 <Button Grid.Column="0" Height="44"
                         HorizontalAlignment="Left" VerticalAlignment="Center"
                         Background="Transparent" Foreground="White"
-                        FontFamily="Arial" FontSize="16"
+                        FontSize="14"
                         ToolTip="Plegar o desplegar el menú"
                         AutomationProperties.Name="Menú"
                         Click="BotonMenu_Click">
@@ -32,33 +32,32 @@
                     </Button.Template>
 
                     <StackPanel Orientation="Horizontal">
-                        <Rectangle Width="35" Height="27" Fill="White"
-                                   VerticalAlignment="Center" Margin="-6,0,0,0">
-                            <Rectangle.OpacityMask>
-                                <ImageBrush ImageSource="Imagenes/menu.png" Stretch="Uniform"/>
-                            </Rectangle.OpacityMask>
-                        </Rectangle>
+                        <Path Width="18" Height="14" Stretch="Fill" Stroke="White" StrokeThickness="1.5"
+                              StrokeStartLineCap="Round" StrokeEndLineCap="Round"
+                              Data="M 1,1 H 17 M 1,7 H 17 M 1,13 H 17" VerticalAlignment="Center"/>
                         <TextBlock Text="Menú" Margin="8,0,0,0"
                                    VerticalAlignment="Center"/>
                     </StackPanel>
                 </Button>
 
                 <Label Grid.Column="1" x:Name="lblnombrecamping"
-                       Content="Gestión Camping" Foreground="White"
-                       FontFamily="Arial" FontSize="18" FontWeight="Bold"
+                       Content="Gestión del camping" Foreground="White"
+                       FontSize="17" FontWeight="SemiBold"
                        Padding="16,0" VerticalAlignment="Center"/>
 
                 <StackPanel Grid.Column="2" Orientation="Horizontal"
                             HorizontalAlignment="Right" VerticalAlignment="Center">
-                    <TextBlock Text="👤" FontSize="18" Foreground="White"
-                               VerticalAlignment="Center"/>
+                    <Path Width="18" Height="18" Stretch="Uniform" Stroke="White" StrokeThickness="1.5"
+                          StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"
+                          Data="M 9,1 A 3.5,3.5 0 1 1 9,8 A 3.5,3.5 0 1 1 9,1 M 2,17 V 15 A 7,5 0 0 1 16,15 V 17"
+                          VerticalAlignment="Center"/>
                     <Label x:Name="EtiquetaUsuario" Content="Admin"
                            Foreground="White" VerticalAlignment="Center"
                            Margin="6,0,0,0"/>
 
                     <Button Height="34" Margin="12,0,0,0" Padding="12,0"
-                            Background="#31552C" Foreground="White"
-                            FontFamily="Arial" FontSize="13" FontWeight="Bold"
+                            Background="#2C472F" Foreground="White"
+                            FontSize="13" FontWeight="SemiBold"
                             ToolTip="Cerrar la aplicación"
                             AutomationProperties.Name="Salir">
                         <Button.Template>
@@ -66,7 +65,7 @@
                                 <Border x:Name="FondoSalir"
                                         Background="{TemplateBinding Background}"
                                         Padding="{TemplateBinding Padding}"
-                                        CornerRadius="6">
+                                        CornerRadius="3">
                                     <ContentPresenter HorizontalAlignment="Center"
                                                       VerticalAlignment="Center"/>
                                 </Border>
@@ -100,7 +99,7 @@
             <DockPanel.Resources>
                 <DataTemplate x:Key="PlantillaOpcionMenu">
                     <StackPanel Orientation="Horizontal">
-                        <Rectangle Width="24" Height="24" Margin="12,0,12,0"
+                        <Rectangle Width="20" Height="20" Margin="16,0,12,0"
                            VerticalAlignment="Center"
                            Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}">
                             <Rectangle.OpacityMask>
@@ -139,7 +138,7 @@
             </DockPanel.Resources>
 
             <!-- Menú lateral: secciones arriba, utilidades abajo -->
-            <Grid DockPanel.Dock="Left" Background="#EAF1E5">
+            <Grid DockPanel.Dock="Left" Background="#EDF2EB">
                 <Grid.RowDefinitions>
                     <RowDefinition Height="*"/>
                     <RowDefinition Height="Auto"/>
