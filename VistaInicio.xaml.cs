@@ -36,6 +36,17 @@ namespace Proyecto_Camping_IPO
         {
             InitializeComponent();
             CargarDatosPrueba();
+            ActualizarEncabezados();
+        }
+
+        internal void ActualizarEncabezados()
+        {
+            foreach (var tabla in new[] { TablaLlegadas, TablaSalidas })
+            {
+                tabla.Columns[0].Header = FindResource("TxtTitular");
+                tabla.Columns[1].Header = FindResource("TxtAlojamiento");
+                tabla.Columns[2].Header = FindResource("TxtHora");
+            }
         }
 
         private void AjustarDistribucion(object sender, SizeChangedEventArgs e)

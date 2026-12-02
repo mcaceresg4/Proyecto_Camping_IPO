@@ -1,0 +1,62 @@
+<Window x:Class="Proyecto_Camping_IPO.VentanaAcercaDe"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{DynamicResource TxtAcerca}" Style="{StaticResource VentanaDialogo}"
+        WindowStartupLocation="CenterOwner" Width="540" SizeToContent="Height" ResizeMode="NoResize">
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Margin="24,22,24,18">
+            <Border Style="{StaticResource IconoDialogo}">
+                <Rectangle Width="21" Height="21" Fill="{DynamicResource Titulo}">
+                    <Rectangle.OpacityMask>
+                        <ImageBrush ImageSource="/imagenes/info.png" Stretch="Uniform"/>
+                    </Rectangle.OpacityMask>
+                </Rectangle>
+            </Border>
+            <TextBlock Text="{DynamicResource TxtAcerca}" Style="{StaticResource TituloDialogo}" VerticalAlignment="Center"/>
+        </StackPanel>
+
+        <Border Grid.Row="1" Margin="24,0,24,22" Padding="18" CornerRadius="7"
+                Background="{DynamicResource Superficie}" BorderBrush="{DynamicResource Linea}" BorderThickness="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Background="{DynamicResource Suave}" CornerRadius="7" Width="68" Height="68"
+                        VerticalAlignment="Top" Margin="0,1,18,0">
+                    <Rectangle Width="38" Height="38" Fill="{DynamicResource Titulo}">
+                        <Rectangle.OpacityMask>
+                            <ImageBrush ImageSource="/imagenes/inicio icon.png" Stretch="Uniform"/>
+                        </Rectangle.OpacityMask>
+                    </Rectangle>
+                </Border>
+
+                <StackPanel Grid.Column="1">
+                    <TextBlock Text="{DynamicResource TxtAppTitulo}" FontSize="{DynamicResource LetraSeccion}"
+                               FontWeight="SemiBold" Foreground="{DynamicResource Titulo}" TextWrapping="Wrap"/>
+                    <TextBlock Foreground="{DynamicResource Secundario}" Margin="0,4,0,18">
+                        <Run Text="{DynamicResource TxtVersion}"/><Run Text=" "/><Run x:Name="NumeroVersion"/>
+                    </TextBlock>
+                    <TextBlock Text="{DynamicResource TxtAutores}" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                    <TextBlock Text="María Cáceres Gómez" Margin="0,0,0,4"/>
+                    <TextBlock Text="Jiayao Zhu" Margin="0,0,0,4"/>
+                    <TextBlock Text="Alberto López Alcázar"/>
+                    <Border Background="{DynamicResource Linea}" Height="1" Margin="0,16,0,11"/>
+                    <TextBlock Text="{DynamicResource TxtCurso}" Foreground="{DynamicResource Secundario}" TextWrapping="Wrap"/>
+                    <TextBlock Text="{DynamicResource TxtFecha}" Foreground="{DynamicResource Secundario}" Margin="0,5,0,0"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <Border Grid.Row="2" Style="{StaticResource PieDialogo}">
+            <Button Content="{DynamicResource TxtAceptar}" Style="{StaticResource BotonPrincipal}"
+                    IsDefault="True" IsCancel="True" HorizontalAlignment="Right"/>
+        </Border>
+    </Grid>
+</Window>

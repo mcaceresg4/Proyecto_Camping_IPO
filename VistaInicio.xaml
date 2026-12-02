@@ -5,25 +5,15 @@
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              mc:Ignorable="d"
              d:DesignWidth="900" d:DesignHeight="560"
-             Background="#FAFBF8" Foreground="#26342A">
+             Background="{DynamicResource Fondo}" Foreground="{DynamicResource Texto}">
     
     <UserControl.Resources>
-        <!-- Colores semánticos del Hito 1 -->
-        <SolidColorBrush x:Key="FondoLibre" Color="#E0ECDA"/>
-        <SolidColorBrush x:Key="BordeLibre" Color="#A2B89C"/>
-        <SolidColorBrush x:Key="FondoOcupado" Color="#F2DFDC"/>
-        <SolidColorBrush x:Key="BordeOcupado" Color="#CBA49E"/>
-        <SolidColorBrush x:Key="FondoLimpieza" Color="#F5EDCB"/>
-        <SolidColorBrush x:Key="BordeLimpieza" Color="#CCBD85"/>
-        <SolidColorBrush x:Key="FondoReparacion" Color="#F4E3D0"/>
-        <SolidColorBrush x:Key="BordeReparacion" Color="#CBA787"/>
-
         <Style x:Key="ContadorEstado" TargetType="Border">
             <Setter Property="CornerRadius" Value="3"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="Padding" Value="8,7"/>
             <Setter Property="Margin" Value="4,0,4,8"/>
-            <Setter Property="TextElement.FontSize" Value="14"/>
+            <Setter Property="TextElement.FontSize" Value="{DynamicResource LetraBase}"/>
         </Style>
 
         <!-- Celda de alojamiento en el plano: el color depende del estado -->
@@ -31,20 +21,35 @@
             <Setter Property="Margin" Value="3"/>
             <Setter Property="CornerRadius" Value="3"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="Background" Value="{StaticResource FondoLibre}"/>
-            <Setter Property="BorderBrush" Value="{StaticResource BordeLibre}"/>
+            <Setter Property="Background" Value="{DynamicResource FondoLibre}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BordeLibre}"/>
             <Style.Triggers>
                 <DataTrigger Binding="{Binding Estado}" Value="Ocupado">
-                    <Setter Property="Background" Value="{StaticResource FondoOcupado}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource BordeOcupado}"/>
+                    <Setter Property="Background" Value="{DynamicResource FondoOcupado}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BordeOcupado}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Estado}" Value="En limpieza">
-                    <Setter Property="Background" Value="{StaticResource FondoLimpieza}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource BordeLimpieza}"/>
+                    <Setter Property="Background" Value="{DynamicResource FondoLimpieza}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BordeLimpieza}"/>
                 </DataTrigger>
                 <DataTrigger Binding="{Binding Estado}" Value="En reparación">
-                    <Setter Property="Background" Value="{StaticResource FondoReparacion}"/>
-                    <Setter Property="BorderBrush" Value="{StaticResource BordeReparacion}"/>
+                    <Setter Property="Background" Value="{DynamicResource FondoReparacion}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource BordeReparacion}"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+
+        <Style x:Key="EtiquetaEstado" TargetType="TextBlock">
+            <Setter Property="Text" Value="{DynamicResource TxtLibre}"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding Estado}" Value="Ocupado">
+                    <Setter Property="Text" Value="{DynamicResource TxtOcupado}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="En limpieza">
+                    <Setter Property="Text" Value="{DynamicResource TxtLimpieza}"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Estado}" Value="En reparación">
+                    <Setter Property="Text" Value="{DynamicResource TxtEnReparacion}"/>
                 </DataTrigger>
             </Style.Triggers>
         </Style>
@@ -52,23 +57,24 @@
         <!-- Zonas fijas del camping (bar, aseos...) -->
         <Style x:Key="ZonaCamping" TargetType="Border">
             <Setter Property="Margin" Value="3"/>
-            <Setter Property="Background" Value="#E7EBE4"/>
-            <Setter Property="BorderBrush" Value="#AFBAAE"/>
+            <Setter Property="Background" Value="{DynamicResource Zona}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource BordeZona}"/>
             <Setter Property="BorderThickness" Value="1"/>
             <Setter Property="CornerRadius" Value="3"/>
             <Setter Property="TextElement.FontWeight" Value="SemiBold"/>
         </Style>
 
         <Style x:Key="TituloBloque" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="FontSize" Value="{DynamicResource LetraSeccion}"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Foreground" Value="#314B34"/>
+            <Setter Property="Foreground" Value="{DynamicResource Titulo}"/>
             <Setter Property="Margin" Value="0,0,0,8"/>
         </Style>
 
         <Style x:Key="CabeceraMovimiento" TargetType="DataGridColumnHeader">
-            <Setter Property="Background" Value="#EEF1EB"/>
-            <Setter Property="BorderBrush" Value="#D7DED4"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="Background" Value="{DynamicResource Suave}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linea}"/>
             <Setter Property="BorderThickness" Value="0,0,0,1"/>
             <Setter Property="Padding" Value="8,7"/>
             <Setter Property="FontWeight" Value="SemiBold"/>
@@ -94,11 +100,13 @@
             <Setter Property="CanUserAddRows" Value="False"/>
             <Setter Property="HeadersVisibility" Value="Column"/>
             <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#E3E8E0"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#D7DED4"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="{DynamicResource Linea}"/>
+            <Setter Property="Background" Value="{DynamicResource Superficie}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Linea}"/>
             <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="FontSize" Value="{DynamicResource LetraBase}"/>
+            <Setter Property="Foreground" Value="{DynamicResource Texto}"/>
+            <Setter Property="RowBackground" Value="{DynamicResource Superficie}"/>
             <Setter Property="RowHeight" Value="34"/>
             <Setter Property="MaxHeight" Value="206"/>
             <Setter Property="ColumnHeaderStyle" Value="{StaticResource CabeceraMovimiento}"/>
@@ -107,30 +115,30 @@
 
     <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
         <StackPanel Margin="20" SizeChanged="AjustarDistribucion">
-            <TextBlock Text="Inicio" FontSize="26" FontWeight="SemiBold"
-                       Foreground="#314B34" Margin="0,0,0,14"/>
+            <TextBlock Text="{DynamicResource TxtInicio}" FontSize="{DynamicResource LetraTitulo}" FontWeight="SemiBold"
+                       Foreground="{DynamicResource Titulo}" Margin="0,0,0,14"/>
 
             <!-- Contadores y leyenda del plano -->
             <UniformGrid x:Name="LeyendaEstados" Columns="4" Margin="-4,0,-4,14">
                 <Border Style="{StaticResource ContadorEstado}"
-                        Background="{StaticResource FondoLibre}" BorderBrush="{StaticResource BordeLibre}"
-                        ToolTip="Alojamientos disponibles para reservar">
-                    <TextBlock TextAlignment="Center"><Run Text="Libres · "/><Run x:Name="NumLibres" Text="0" FontWeight="SemiBold"/></TextBlock>
+                        Background="{DynamicResource FondoLibre}" BorderBrush="{DynamicResource BordeLibre}"
+                        ToolTip="{DynamicResource TxtInfoLibres}">
+                    <TextBlock TextAlignment="Center"><Run Text="{DynamicResource TxtLibres}"/><Run Text=" · "/><Run x:Name="NumLibres" Text="0" FontWeight="SemiBold"/></TextBlock>
                 </Border>
                 <Border Style="{StaticResource ContadorEstado}"
-                        Background="{StaticResource FondoOcupado}" BorderBrush="{StaticResource BordeOcupado}"
-                        ToolTip="Alojamientos con una estancia en curso">
-                    <TextBlock TextAlignment="Center"><Run Text="Ocupados · "/><Run x:Name="NumOcupados" Text="0" FontWeight="SemiBold"/></TextBlock>
+                        Background="{DynamicResource FondoOcupado}" BorderBrush="{DynamicResource BordeOcupado}"
+                        ToolTip="{DynamicResource TxtInfoOcupados}">
+                    <TextBlock TextAlignment="Center"><Run Text="{DynamicResource TxtOcupados}"/><Run Text=" · "/><Run x:Name="NumOcupados" Text="0" FontWeight="SemiBold"/></TextBlock>
                 </Border>
                 <Border Style="{StaticResource ContadorEstado}"
-                        Background="{StaticResource FondoReparacion}" BorderBrush="{StaticResource BordeReparacion}"
-                        ToolTip="Alojamientos sin disponibilidad por reparación">
-                    <TextBlock TextAlignment="Center"><Run Text="En reparación · "/><Run x:Name="NumReparacion" Text="0" FontWeight="SemiBold"/></TextBlock>
+                        Background="{DynamicResource FondoReparacion}" BorderBrush="{DynamicResource BordeReparacion}"
+                        ToolTip="{DynamicResource TxtInfoReparacion}">
+                    <TextBlock TextAlignment="Center"><Run Text="{DynamicResource TxtReparacion}"/><Run Text=" · "/><Run x:Name="NumReparacion" Text="0" FontWeight="SemiBold"/></TextBlock>
                 </Border>
                 <Border Style="{StaticResource ContadorEstado}"
-                        Background="{StaticResource FondoLimpieza}" BorderBrush="{StaticResource BordeLimpieza}"
-                        ToolTip="Alojamientos a la espera de limpieza">
-                    <TextBlock TextAlignment="Center"><Run Text="En limpieza · "/><Run x:Name="NumLimpieza" Text="0" FontWeight="SemiBold"/></TextBlock>
+                        Background="{DynamicResource FondoLimpieza}" BorderBrush="{DynamicResource BordeLimpieza}"
+                        ToolTip="{DynamicResource TxtInfoLimpieza}">
+                    <TextBlock TextAlignment="Center"><Run Text="{DynamicResource TxtLimpieza}"/><Run Text=" · "/><Run x:Name="NumLimpieza" Text="0" FontWeight="SemiBold"/></TextBlock>
                 </Border>
             </UniformGrid>
 
@@ -145,8 +153,8 @@
                 </Grid.RowDefinitions>
 
                 <StackPanel x:Name="BloquePlano">
-                    <TextBlock Text="Plano del camping" Style="{StaticResource TituloBloque}"/>
-                    <Border Height="350" Padding="10" Background="#F2F5EF" BorderBrush="#CDD7CB"
+                    <TextBlock Text="{DynamicResource TxtPlanoTitulo}" Style="{StaticResource TituloBloque}"/>
+                    <Border Height="350" Padding="10" Background="{DynamicResource Plano}" BorderBrush="{DynamicResource Linea}"
                             BorderThickness="1" CornerRadius="3">
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -164,8 +172,8 @@
                             </Grid.RowDefinitions>
 
                             <!-- Pasos entre alojamientos y zonas comunes -->
-                            <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="3,0" Background="#DFE6DB"/>
-                            <Border Grid.Column="1" Grid.RowSpan="6" Margin="3,3" Background="#DFE6DB"/>
+                            <Border Grid.Row="2" Grid.ColumnSpan="3" Margin="3,0" Background="{DynamicResource Camino}"/>
+                            <Border Grid.Column="1" Grid.RowSpan="6" Margin="3,3" Background="{DynamicResource Camino}"/>
 
                             <ItemsControl x:Name="PlanoAlojamientos" Grid.RowSpan="6">
                                 <ItemsControl.ItemsPanel>
@@ -199,16 +207,15 @@
                                     <DataTemplate>
                                         <Border Style="{StaticResource CeldaAlojamiento}">
                                             <Border.ToolTip>
-                                                <TextBlock>
-                                                    <Run Text="{Binding Codigo, Mode=OneWay}" FontWeight="SemiBold"/>
-                                                    <Run Text=" · "/>
-                                                    <Run Text="{Binding Estado, Mode=OneWay}"/>
-                                                </TextBlock>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding Codigo}" FontWeight="SemiBold"/>
+                                                    <TextBlock Style="{StaticResource EtiquetaEstado}"/>
+                                                </StackPanel>
                                             </Border.ToolTip>
                                             <StackPanel VerticalAlignment="Center">
-                                                <TextBlock Text="{Binding Codigo}" FontSize="14" FontWeight="SemiBold"
+                                                <TextBlock Text="{Binding Codigo}" FontSize="{DynamicResource LetraBase}" FontWeight="SemiBold"
                                                            TextAlignment="Center"/>
-                                                <TextBlock Text="{Binding Estado}" FontSize="12"
+                                                <TextBlock Style="{StaticResource EtiquetaEstado}" FontSize="{DynamicResource LetraPequena}"
                                                            TextAlignment="Center" TextWrapping="Wrap"/>
                                             </StackPanel>
                                         </Border>
@@ -217,16 +224,16 @@
                             </ItemsControl>
 
                             <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource ZonaCamping}">
-                                <TextBlock Text="Bar" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource TxtBar}" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
                             </Border>
                             <Border Grid.Row="1" Grid.Column="2" Style="{StaticResource ZonaCamping}">
-                                <TextBlock Text="Aseos" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource TxtAseos}" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
                             </Border>
                             <Border Grid.Row="3" Grid.Column="2" Grid.RowSpan="2" Style="{StaticResource ZonaCamping}">
-                                <TextBlock Text="Piscina" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource TxtPiscina}" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
                             </Border>
                             <Border Grid.Row="5" Grid.Column="2" Style="{StaticResource ZonaCamping}">
-                                <TextBlock Text="Embarcadero" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
+                                <TextBlock Text="{DynamicResource TxtEmbarcadero}" TextAlignment="Center" TextWrapping="Wrap" VerticalAlignment="Center"/>
                             </Border>
                         </Grid>
                     </Border>
@@ -243,28 +250,28 @@
                     </Grid.RowDefinitions>
 
                     <StackPanel x:Name="BloqueLlegadas" Grid.Row="0" Grid.ColumnSpan="2">
-                        <TextBlock Text="Llegadas hoy" Style="{StaticResource TituloBloque}"/>
+                        <TextBlock Text="{DynamicResource TxtLlegadas}" Style="{StaticResource TituloBloque}"/>
                         <DataGrid x:Name="TablaLlegadas" Style="{StaticResource TablaMovimientos}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Titular" Binding="{Binding Titular}" Width="2*"
+                                <DataGridTextColumn Binding="{Binding Titular}" Width="2*"
                                                     ElementStyle="{StaticResource TextoMovimiento}"/>
-                                <DataGridTextColumn Header="Alojamiento" Binding="{Binding Alojamiento}" Width="1.25*" MinWidth="108"
+                                <DataGridTextColumn Binding="{Binding Alojamiento}" Width="1.25*" MinWidth="108"
                                                     ElementStyle="{StaticResource TextoMovimiento}"/>
-                                <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="0.65*" MinWidth="65"
+                                <DataGridTextColumn Binding="{Binding Hora}" Width="0.65*" MinWidth="65"
                                                     HeaderStyle="{StaticResource CabeceraHora}"
                                                     ElementStyle="{StaticResource TextoHora}"/>
                             </DataGrid.Columns>
                         </DataGrid>
                     </StackPanel>
                     <StackPanel x:Name="BloqueSalidas" Grid.Row="1" Grid.ColumnSpan="2" Margin="0,18,0,0">
-                        <TextBlock Text="Salidas hoy" Style="{StaticResource TituloBloque}"/>
+                        <TextBlock Text="{DynamicResource TxtSalidas}" Style="{StaticResource TituloBloque}"/>
                         <DataGrid x:Name="TablaSalidas" Style="{StaticResource TablaMovimientos}">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Titular" Binding="{Binding Titular}" Width="2*"
+                                <DataGridTextColumn Binding="{Binding Titular}" Width="2*"
                                                     ElementStyle="{StaticResource TextoMovimiento}"/>
-                                <DataGridTextColumn Header="Alojamiento" Binding="{Binding Alojamiento}" Width="1.25*" MinWidth="108"
+                                <DataGridTextColumn Binding="{Binding Alojamiento}" Width="1.25*" MinWidth="108"
                                                     ElementStyle="{StaticResource TextoMovimiento}"/>
-                                <DataGridTextColumn Header="Hora" Binding="{Binding Hora}" Width="0.65*" MinWidth="65"
+                                <DataGridTextColumn Binding="{Binding Hora}" Width="0.65*" MinWidth="65"
                                                     HeaderStyle="{StaticResource CabeceraHora}"
                                                     ElementStyle="{StaticResource TextoHora}"/>
                             </DataGrid.Columns>

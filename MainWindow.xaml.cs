@@ -1,32 +1,18 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
 using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
-using System.Windows.Navigation;
-using System.Windows.Shapes;
 
 namespace Proyecto_Camping_IPO
 {
-    /// <summary>
-    /// Lógica de interacción para MainWindow.xaml
-    /// </summary>
     public partial class MainWindow : Window
     {
+        private PreferenciasInterfaz preferencias = new PreferenciasInterfaz();
+
         public MainWindow()
         {
             InitializeComponent();
             ZonaContenido.Content = new VistaInicio();
-
-
-
         }
 
         private void BotonMenu_Click(object sender, RoutedEventArgs e)
@@ -34,29 +20,67 @@ namespace Proyecto_Camping_IPO
             MenuLateral.Width = MenuLateral.Width == 60 ? 180 : 60;
         }
 
+        private void Ventana_PreviewKeyDown(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.F1)
+                return;
+
+            e.Handled = true;
+            MostrarAyuda();
+        }
+
         private void MenuInferior_Click(object sender, MouseButtonEventArgs e)
         {
             var item = ItemsControl.ContainerFromElement(MenuInferior, e.OriginalSource as DependencyObject) as ListBoxItem;
-            if (item == null) return;
-
-            switch (item.Content.ToString())
-            {
-                case "Ajustes":
-                    // new VentanaAjustes().ShowDialog();
-                    MessageBox.Show("Ventana de ajustes (pendiente)", "Ajustes");
-                    break;
-                case "Ayuda":
-                    // new VentanaAyuda().ShowDialog();
-                    MessageBox.Show("Ventana de ayuda (pendiente)", "Ayuda");
-                    break;
-                case "Acerca de":
-                    // new VentanaAcercaDe().ShowDialog();
-                    MessageBox.Show("Prototipo Camping v1.0", "Acerca de");
-                    break;
-            }
-
-            MenuInferior.SelectedIndex = -1;   // no se queda marcado
+            AbrirUtilidad(item);
         }
 
+        private void MenuInferior_Tecla(object sender, KeyEventArgs e)
+        {
+            if (e.Key != Key.Enter && e.Key != Key.Space)
+                return;
+
+            var item = ItemsControl.ContainerFromElement(MenuInferior, e.OriginalSource as DependencyObject) as ListBoxItem;
+            if (item == null)
+                return;
+
+            e.Handled = true;
+            AbrirUtilidad(item);
+        }
+
+        private void AbrirUtilidad(ListBoxItem item)
+        {
+            if (item == null)
+                return;
+
+            if (item == MenuAjustes)
+            {
+                var ventana = new VentanaAjustes(preferencias) { Owner = this };
+                if (ventana.ShowDialog() == true)
+                {
+                    preferencias = ventana.Resultado;
+                    preferencias.Aplicar();
+                    if (ZonaContenido.Content is VistaInicio inicio)
+                        inicio.ActualizarEncabezados();
+                }
+            }
+            else if (item == MenuAyuda)
+            {
+                MostrarAyuda();
+            }
+            else if (item == MenuAcerca)
+            {
+                var ventana = new VentanaAcercaDe { Owner = this };
+                ventana.ShowDialog();
+            }
+
+            MenuInferior.SelectedIndex = -1;
+        }
+
+        private void MostrarAyuda()
+        {
+            var ventana = new VentanaAyuda(preferencias.EnIngles) { Owner = this };
+            ventana.ShowDialog();
+        }
     }
 }

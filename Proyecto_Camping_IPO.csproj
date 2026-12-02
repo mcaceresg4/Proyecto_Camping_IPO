@@ -73,6 +73,28 @@
     <Compile Include="VistaInicio.xaml.cs">
       <DependentUpon>VistaInicio.xaml</DependentUpon>
     </Compile>
+    <Compile Include="PreferenciasInterfaz.cs" />
+    <Page Include="VentanaAyuda.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="VentanaAyuda.xaml.cs">
+      <DependentUpon>VentanaAyuda.xaml</DependentUpon>
+    </Compile>
+    <Page Include="VentanaAjustes.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="VentanaAjustes.xaml.cs">
+      <DependentUpon>VentanaAjustes.xaml</DependentUpon>
+    </Compile>
+    <Page Include="VentanaAcercaDe.xaml">
+      <Generator>MSBuild:Compile</Generator>
+      <SubType>Designer</SubType>
+    </Page>
+    <Compile Include="VentanaAcercaDe.xaml.cs">
+      <DependentUpon>VentanaAcercaDe.xaml</DependentUpon>
+    </Compile>
     <Page Include="MainWindow.xaml">
       <Generator>MSBuild:Compile</Generator>
       <SubType>Designer</SubType>
